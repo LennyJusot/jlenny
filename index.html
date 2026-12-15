@@ -78,21 +78,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .cta::before,.cta::after{content:"";position:absolute;width:7px;height:7px;background:var(--white)}
 .cta::before{top:-1px;left:-1px}.cta::after{bottom:-1px;right:-1px}
 @media (max-width:820px){.cells{grid-template-columns:1fr}.cells .tab{display:none}.cells>*{border-right:0;border-bottom:1px solid var(--line)}.cells .cta{min-height:64px}}
-.visual{position:relative;height:clamp(300px,58vh,600px)}
-@media (max-width:700px){.visual{height:300px}.deco-dice{position:absolute;right:clamp(16px,9vw,150px);top:50%;width:clamp(120px,17vw,260px);margin-top:calc(clamp(120px,17vw,260px)/-2);
-  filter:drop-shadow(0 30px 40px rgba(200,16,46,.28));animation:float 7s ease-in-out infinite;pointer-events:none;will-change:transform}
-@keyframes float{0%,100%{translate:0 -10px;rotate:-6deg}50%{translate:0 12px;rotate:4deg}}
-@media (max-width:700px){.deco-dice{width:110px;margin-top:-55px;right:12px;top:62%}}
-.visual .meta{display:none}}
-.visual canvas{position:absolute;inset:0;width:100%;height:100%}
-.badge-r{position:absolute;top:22px;right:26px;width:64px;height:64px;border:2px solid var(--white);border-radius:50%;display:grid;place-items:center;font:400 38px/1 var(--serif)}
-.deco-dice{position:absolute;right:clamp(16px,9vw,150px);top:50%;width:clamp(120px,17vw,260px);margin-top:calc(clamp(120px,17vw,260px)/-2);
-  filter:drop-shadow(0 30px 40px rgba(200,16,46,.28));animation:float 7s ease-in-out infinite;pointer-events:none;will-change:transform}
-@keyframes float{0%,100%{translate:0 -10px;rotate:-6deg}50%{translate:0 12px;rotate:4deg}}
-@media (max-width:700px){.deco-dice{width:110px;margin-top:-55px;right:12px;top:62%}}
-.visual .meta{position:absolute;left:22px;bottom:18px;color:#bdbdbd}
-.visual .down{position:absolute;right:22px;bottom:16px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}
-.visual .down:hover{color:var(--yellow);border-color:var(--yellow)}
 
 /* ---------- en-têtes de section ---------- */
 .shead{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;padding:22px 22px 18px;border-bottom:1px solid var(--line)}
@@ -137,7 +122,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .fig.wide{grid-column:1/-1}
 .vid{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);width:min(100%,calc((100vh - 230px)*16/9));margin:0 auto}
 .fig.wide figcaption{width:min(100%,calc((100vh - 230px)*16/9));margin:0 auto}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
 .fig button.img{all:unset;cursor:zoom-in;display:block;overflow:hidden;background:#000;border:1px solid var(--line)}
 .fig button.img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .fig button.img:hover img{transform:scale(1.03)}
@@ -238,13 +223,6 @@ dialog.lb::backdrop{background:transparent}
       <div class="avail">Je recherche une alternance en audiovisuel ou communication.</div>
       <a class="cta" href="#contact">Me contacter</a>
     </div>
-    <div class="visual">
-      <canvas id="film" aria-hidden="true"></canvas>
-      <div class="badge-r" aria-hidden="true">L</div>
-      <img class="deco-dice" id="dice" src="images/dice-alpha.webp" alt="" aria-hidden="true">
-      <div class="meta label">Portfolio — 2026-2027</div>
-      <a class="down label" href="#films">Voir mes courts métrages ↓</a>
-    </div>
   </section>
 
   <!-- ================= COURTS MÉTRAGES ================= -->
@@ -279,7 +257,7 @@ dialog.lb::backdrop{background:transparent}
     </div>
     <div class="g3d">
       <figure class="fig wide">
-        <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/wZHr2TyynLw?rel=0&amp;modestbranding=1" title="Skate, animation 3D" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vid"><video controls playsinline preload="metadata" poster="images/skate-poster.jpg"><source src="images/skate.mp4" type="video/mp4">Ton navigateur ne peut pas lire cette vidéo.</video></div>
         <figcaption><strong>Skate</strong><span class="label">Animation</span></figcaption>
       </figure>
       <figure class="fig">
@@ -380,23 +358,23 @@ dialog.lb::backdrop{background:transparent}
    galerie : toutes les images visibles en cliquant
    ========================================================== */
 const FILMS = [
-  { titre:"Flashback", cadre:"Spécialité CAV, 1ère", format:"Court métrage", role:"Monteur & chef opérateur",
-    youtube:"https://youtu.be/v9fWKKbNyr4?si=aHbAbwcsfk9JNBK3",
-    images:[ {src:"images/flashback-1.jpg",ratio:900/506}, {src:"images/flashback-2.jpg",ratio:900/506} ],
-    galerie:["images/flashback-1.jpg","images/flashback-2.jpg"] },
-  { titre:"The Gang", cadre:"Option CAV, terminale", format:"Court métrage", role:"Monteur & chef opérateur",
-    youtube:"https://youtu.be/xVVZdeZ58J4?si=r9EsrMVQE62AcrhJ",
-    images:[ {src:"images/gang-1.jpg",ratio:885/498}, {src:"images/gang-2.jpg",ratio:885/498} ],
-    galerie:["images/gang-1.jpg","images/gang-2.jpg"] },
+  { titre:"Run my love", cadre:"Court métrage étudiant", format:"Court métrage étudiant", role:"Monteur",
+    youtube:"https://youtu.be/tLw6YCK5Ri0?si=nXNjJ-LDvUlm88hB",
+    images:[ {src:"images/rml-1.jpg",ratio:900/473}, {src:"images/rml-affiche.jpg",ratio:300/427} ],
+    galerie:["images/rml-1.jpg","images/rml-2.jpg","images/rml-3.jpg","images/rml-affiche.jpg"] },
   { titre:"À mon père", cadre:"Spécialité CAV, terminale", format:"Court métrage", role:"Monteur, chef opérateur",
     note:"Affiche du film créée avec Photoshop.",
     youtube:"https://youtu.be/BZjyb2i1vrg?si=ufcQZ3dNKHkd-nVY",
     images:[ {src:"images/pere-1.jpg",ratio:768/415}, {src:"images/pere-affiche.jpg",ratio:885/1311,fond:"#000"} ],
     galerie:["images/pere-1.jpg","images/pere-2.jpg","images/pere-3.jpg","images/pere-affiche.jpg"] },
-  { titre:"Run my love", cadre:"Court métrage étudiant", format:"Court métrage étudiant", role:"Monteur",
-    youtube:"https://youtu.be/tLw6YCK5Ri0?si=nXNjJ-LDvUlm88hB",
-    images:[ {src:"images/rml-1.jpg",ratio:900/473}, {src:"images/rml-affiche.jpg",ratio:300/427} ],
-    galerie:["images/rml-1.jpg","images/rml-2.jpg","images/rml-3.jpg","images/rml-affiche.jpg"] },
+  { titre:"The Gang", cadre:"Option CAV, terminale", format:"Court métrage", role:"Monteur & chef opérateur",
+    youtube:"https://youtu.be/xVVZdeZ58J4?si=r9EsrMVQE62AcrhJ",
+    images:[ {src:"images/gang-1.jpg",ratio:885/498}, {src:"images/gang-2.jpg",ratio:885/498} ],
+    galerie:["images/gang-1.jpg","images/gang-2.jpg"] },
+  { titre:"Flashback", cadre:"Spécialité CAV, 1ère", format:"Court métrage", role:"Monteur & chef opérateur",
+    youtube:"https://youtu.be/v9fWKKbNyr4?si=aHbAbwcsfk9JNBK3",
+    images:[ {src:"images/flashback-1.jpg",ratio:900/376}, {src:"images/flashback-2.jpg",ratio:900/380} ],
+    galerie:["images/flashback-1.jpg","images/flashback-2.jpg"] },
 ];
 
 const pad2 = n=>String(n).padStart(2,'0');
@@ -507,44 +485,6 @@ addEventListener('scroll',()=>requestAnimationFrame(updTc),{passive:true}); updT
 const navLinks = document.querySelectorAll('.top nav a:not(.brand)');
 const secIo = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-35% 0px -60% 0px'});
 ['films','trois-d','competences','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
-
-/* ---------- pellicule en points (hero) ---------- */
-(function(){
-  const cv = document.getElementById('film'), ctx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W,H,dpr,visible=true;
-  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  const hash=(x,y)=>{ let h=Math.sin(x*127.1+y*311.7)*43758.5453; return h-Math.floor(h); };
-  function draw(t){
-    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f2f2f2';
-    const step = W<600?4:5, r=step*0.36;
-    const x0=W*0.06, x1=W*0.94, half=H*(W<700?0.2:0.24), fq=W<700?2.6:5.2;
-    for(let x=x0;x<x1;x+=step){
-      const u=(x-x0)/(x1-x0);
-      const yc = H/2 + Math.sin(u*fq - t*0.9)*H*0.12 + Math.sin(u*11 + t*0.6)*H*0.03;
-      const shade = 0.55 + 0.45*Math.abs(Math.cos(u*fq - t*0.9));
-      const fade = Math.min(1,u*6) * Math.min(1,(1-u)*2.2);
-      const local = x - x0 + t*40;
-      for(let y=yc-half;y<yc+half;y+=step){
-        const d=(y-(yc-half))/(2*half), edge = d<0.17||d>0.83;
-        if(edge){ const m=((local%34)+34)%34; if(((d>0.05&&d<0.13)||(d>0.87&&d<0.95)) && m>9&&m<24) continue; }
-        else{ const f=((local%150)+150)%150; if(f<step*1.2) continue; }
-        if(hash(Math.round(x/step),Math.round(y/step)) > shade*fade*(edge?1:0.92)) continue;
-        ctx.fillRect(x-r,y-r,r*2,r*2);
-      }
-    }
-  }
-  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(cv);
-  function loop(ts){ if(visible) draw(ts/1000); requestAnimationFrame(loop); }
-  size(); addEventListener('resize',()=>{ size(); if(reduce) draw(0); });
-  reduce ? draw(0) : requestAnimationFrame(loop);
-})();
-
-/* ---------- dé décoratif : léger suivi de la souris ---------- */
-(function(){
-  const d=document.getElementById('dice'); if(!d||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; d.style.transform=`translate(${x*-24}px,${y*-18}px) rotate(${x*10}deg)`; },{passive:true});
-})();
 
 /* ---------- apparition au défilement ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
