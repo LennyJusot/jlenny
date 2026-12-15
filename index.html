@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lenny Jusot — Montage & Post-production</title>
 <meta name="description" content="Portfolio de Lenny Jusot, monteur vidéo et post-production.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Cpath d='M22 14v35h22' fill='none' stroke='%23f4f2ee' stroke-width='3'/%3E%3Cpath d='M16 14h12M44 43v8' fill='none' stroke='%23f4f2ee' stroke-width='2'/%3E%3Crect x='47' y='13' width='5' height='5' fill='%23f2d31b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -105,14 +106,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .stage{position:relative;height:clamp(260px,40vw,420px);margin-top:clamp(30px,5vw,60px)}
 .track{position:absolute;top:0;left:0;display:flex;align-items:center;gap:clamp(14px,1.4vw,22px);height:100%;
   transition:transform .8s cubic-bezier(.7,0,.2,1)}
-.card{flex:0 0 auto;width:clamp(150px,18vw,230px);height:78%;cursor:pointer;position:relative;
-  opacity:.22;filter:grayscale(1) contrast(.8);transition:opacity .6s,filter .6s,height .6s,width .6s;background:#ddd}
-.card.on{opacity:1;filter:none;height:100%;width:clamp(260px,38vw,460px);cursor:default}
-.card .pair{position:absolute;inset:0;display:grid;grid-template-columns:1fr;gap:12px}
-.card.on .pair{grid-template-columns:1fr 1fr}
-.card .pair>div{background-size:cover;background-position:center;position:relative}
-.card.on .pair>div+div{display:block}
-.card .pair>div+div{display:none}
+.card{flex:0 0 auto;cursor:pointer;position:relative;display:flex;gap:12px;
+  opacity:.22;filter:grayscale(1) contrast(.8);transition:opacity .6s,filter .6s,height .6s}
+.card.on{opacity:1;filter:none;cursor:default}
+.tile{height:100%;flex:0 0 auto;background:#ddd center/cover no-repeat;position:relative;transition:width .6s}
 .ph{display:flex;align-items:flex-end;padding:8px;font:500 10px/1 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.75);text-transform:uppercase}
 
 .caption{width:min(440px,86vw);margin:22px auto 0;min-height:110px}
@@ -242,7 +239,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <!-- ================= PROJETS ================= -->
   <section class="work" id="travaux">
     <div class="work-head">
-      <span>Projets sélectionnés — <span id="count">01 / 05</span></span>
+      <span>Projets sélectionnés — <span id="count">01 / 02</span></span>
       <div class="ctrl">
         <button id="prev" aria-label="Projet précédent">←</button>
         <button id="next" aria-label="Projet suivant">→</button>
@@ -301,6 +298,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <li>Adobe Premiere Pro</li>
         <li>DaVinci Resolve — étalonnage</li>
         <li>After Effects — motion design</li>
+        <li>Blender — rendu 3D</li>
         <li>Adobe Audition — mixage son</li>
       </ul>
       <div class="band">Services</div>
@@ -308,6 +306,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <li>Montage clip et publicité</li>
         <li>Étalonnage couleur</li>
         <li>Motion design et titrages</li>
+        <li>Animation et rendu 3D</li>
         <li>Formats réseaux sociaux</li>
       </ul>
       <div class="band">Livraison</div>
@@ -326,7 +325,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <div class="hatch" aria-hidden="true"></div>
         <div class="name">Lenny Jusot</div>
       </div>
-      <div class="sub">Montage / Étalonnage / Motion</div>
+      <div class="sub">Montage / Motion / 3D</div>
       <div class="row">
         <div class="status">Statut : <b>disponible</b></div>
         <div style="font-size:clamp(1.6rem,4vw,3.4rem)">France.</div>
@@ -356,48 +355,74 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
    si "images" est vide, un dégradé de couleur sert de remplacement
    ========================================================== */
 const PROJETS = [
-  { titre:"Brightness", client:"Clip musical", desc:"Un jeu de lumière, d'ombres et de couleurs contrastées pour une ambiance visuelle forte.", couleurs:["#0fb8e0","#b3102a"], images:[] },
-  { titre:"Nocturne",   client:"Publicité auto", desc:"Phares dans la brume, plans lents et étalonnage froid pour une campagne de nuit.", couleurs:["#2a2f33","#8a6a3a"], images:[] },
-  { titre:"Mirage",     client:"Court-métrage", desc:"Un récit monté en ellipses, entre souvenir et rêve, avec un grain pellicule assumé.", couleurs:["#c9a27a","#3a2e28"], images:[] },
-  { titre:"Signal",     client:"Contenu réseaux", desc:"Une série de formats verticaux rythmés, pensés pour capter l'œil en trois secondes.", couleurs:["#f2d31b","#141414"], images:[] },
-  { titre:"Échos",      client:"Documentaire", desc:"Des voix, des visages et des lieux, assemblés en un portrait sonore et visuel.", couleurs:["#5f7d6a","#d8d2c4"], images:[] },
+  { titre:"Dice", client:"Rendu 3D — Blender",
+    desc:"Des dés en résine translucide suspendus dans des faisceaux de lumière colorée. Matières, reflets et profondeur de champ.",
+    images:[
+      { src:"images/dice-scene.jpg", ratio:16/9 },
+      { src:"images/dice-alpha.webp", ratio:1000/996, fond:"transparent" }
+    ] },
+  { titre:"Aurum", client:"Motion design 3D",
+    desc:"Des rubans de verre doré qui s'entrelacent sur fond noir, entre reflets liquides et lignes de tension.",
+    images:[ { src:"images/aurum.jpg", ratio:808/632, fond:"#000" } ] },
 ];
+/* exemple de projet sans image (dégradé de remplacement) :
+  { titre:"Titre", client:"Client", desc:"Description", couleurs:["#0fb8e0","#b3102a"], images:[] },
+*/
 
+const stage = document.querySelector('.stage');
 const track = document.getElementById('track');
 const giant = document.getElementById('giant');
+const GAP_TILE = 12;
 let current = 0;
 
 PROJETS.forEach((p,i)=>{
+  if(!p.images.length){ // remplacement si pas d'image
+    const cs = p.couleurs || ['#444','#222'];
+    p.images = cs.map((c,k)=>({ grad:`radial-gradient(120% 90% at ${k?70:30}% 40%, ${c}, #050505 85%)`, ratio:.75 }));
+  }
   const card = document.createElement('div');
   card.className = 'card';
   card.setAttribute('role','button');
   card.setAttribute('tabindex','0');
   card.setAttribute('aria-label','Voir le projet '+p.titre);
-  const pair = document.createElement('div');
-  pair.className = 'pair';
-  for(let k=0;k<2;k++){
-    const d = document.createElement('div');
-    if(p.images[k]){ d.style.backgroundImage = `url("${p.images[k]}")`; }
-    else{
-      d.className = 'ph';
-      const c = p.couleurs[k] || p.couleurs[0];
-      d.style.background = `radial-gradient(120% 90% at ${k?70:30}% 40%, ${c}, #050505 85%)`;
-      d.textContent = `Image ${String(i+1).padStart(2,'0')}${k?'B':'A'}`;
-    }
-    pair.appendChild(d);
-  }
-  card.appendChild(pair);
+  p.images.forEach((im,k)=>{
+    const t = document.createElement('div');
+    t.className = 'tile' + (im.grad ? ' ph' : '');
+    if(im.src){ t.style.backgroundImage = `url("${im.src}")`; t.setAttribute('role','img'); t.setAttribute('aria-label',p.titre+' — image '+(k+1)); }
+    if(im.grad){ t.style.backgroundImage = im.grad; t.textContent = `Image ${String(i+1).padStart(2,'0')}${'AB'[k]||''}`; }
+    if(im.fond) t.style.backgroundColor = im.fond;
+    card.appendChild(t);
+  });
   card.addEventListener('click',()=>go(i));
   card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);} });
   track.appendChild(card);
 });
 const cards = [...track.children];
+// précharger les images
+PROJETS.forEach(p=>p.images.forEach(im=>{ if(im.src){ const i=new Image(); i.src=im.src; } }));
 
-function center(){
-  const stage = track.parentElement.getBoundingClientRect();
-  const c = cards[current];
-  const offset = c.offsetLeft + c.offsetWidth/2;
-  track.style.transform = `translateX(${stage.width/2 - offset}px)`;
+function layout(){
+  const H = stage.clientHeight, W = stage.clientWidth;
+  const gap = parseFloat(getComputedStyle(track).columnGap)||16;
+  const small = Math.min(230, Math.max(130, innerWidth*.18));
+  const widths = [];
+  cards.forEach((c,i)=>{
+    const ims = PROJETS[i].images, tiles = [...c.children];
+    if(i===current){
+      const sum = ims.reduce((a,im)=>a+im.ratio,0), gaps = GAP_TILE*(ims.length-1);
+      const maxW = W*(W<700?.9:.78);
+      let h = H; if(h*sum+gaps > maxW) h = (maxW-gaps)/sum;
+      c.style.height = h+'px';
+      tiles.forEach((t,k)=>{ t.style.display=''; t.style.width = h*ims[k].ratio+'px'; });
+      widths.push(h*sum+gaps);
+    }else{
+      c.style.height = H*.72+'px';
+      tiles.forEach((t,k)=>{ t.style.display = k?'none':''; t.style.width = small+'px'; });
+      widths.push(small);
+    }
+  });
+  let left = 0; for(let i=0;i<current;i++) left += widths[i]+gap;
+  track.style.transform = `translateX(${W/2 - left - widths[current]/2}px)`;
 }
 function go(i){
   current = (i + PROJETS.length) % PROJETS.length;
@@ -411,22 +436,20 @@ function go(i){
   document.getElementById('cap-desc').textContent = p.desc;
   giant.classList.add('out');
   setTimeout(()=>{ giant.firstElementChild.textContent = p.titre; giant.classList.remove('out'); },280);
-  // attendre la fin de l'animation de taille pour centrer précisément
-  center(); setTimeout(center,620);
+  layout();
 }
 document.getElementById('prev').onclick = ()=>go(current-1);
 document.getElementById('next').onclick = ()=>go(current+1);
 document.addEventListener('keydown',e=>{
-  const r = track.parentElement.getBoundingClientRect();
+  const r = stage.getBoundingClientRect();
   if(r.top>innerHeight||r.bottom<0) return;
   if(e.key==='ArrowRight') go(current+1);
   if(e.key==='ArrowLeft') go(current-1);
 });
-// glisser au doigt sur mobile
 let sx=null;
-track.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-track.parentElement.addEventListener('touchend',e=>{ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) go(current+(dx<0?1:-1)); sx=null; });
-addEventListener('resize',center);
+stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) go(current+(dx<0?1:-1)); sx=null; });
+addEventListener('resize',layout);
 go(0);
 
 /* ==========================================================
