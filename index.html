@@ -115,21 +115,42 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .giant span{display:inline-block;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .4s}
 .giant.out span{transform:translateY(40%);opacity:0}
 
-/* ---------- concepts 3D ---------- */
+/* ---------- concepts 3D : présentation façon Behance ---------- */
 .trois{border-bottom:1px solid var(--line)}
-.g3d{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);padding:clamp(14px,2vw,28px)}
-.fig{margin:0}
-.fig.wide{grid-column:1/-1}
-.vid{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);width:min(100%,calc((100vh - 230px)*16/9));margin:0 auto}
-.fig.wide figcaption{width:min(100%,calc((100vh - 230px)*16/9));margin:0 auto}
-.vid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
-.fig button.img{all:unset;cursor:zoom-in;display:block;overflow:hidden;background:#000;border:1px solid var(--line)}
-.fig button.img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.fig button.img:hover img{transform:scale(1.03)}
-.fig figcaption{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
-.fig figcaption strong{font:400 1.5rem/1.1 var(--serif)}
-.fig figcaption span{color:#9a9a9a}
-@media (max-width:700px){.g3d{grid-template-columns:1fr}}
+.b3d{display:flex;flex-direction:column;gap:clamp(80px,12vw,200px);padding:clamp(50px,8vw,130px) clamp(20px,5.5vw,90px) clamp(80px,10vw,160px)}
+.p{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,2vw,32px);align-items:end}
+.p-full>*{grid-column:1/-1}
+.p-left .media{grid-column:1/9}.p-left .side{grid-column:10/13}
+.p-right .side{grid-column:1/4;align-self:start;padding-top:40px}.p-right .media{grid-column:5/13}
+.p-pair{align-items:start}
+.p-pair .a{grid-column:2/8}
+.p-pair .b{grid-column:9/12;margin-top:clamp(60px,14vw,240px)}
+.fig-top{display:flex;justify-content:space-between;gap:12px;color:#8d8d8d;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.p button.img{all:unset;grid-column:1/-1;cursor:zoom-in;display:block;position:relative;overflow:hidden;background:#000;width:100%}
+.p button.img img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.p button.img:hover img{transform:scale(1.025)}
+.p button.img:focus-visible{outline-offset:4px}
+/* repères en coin, façon planche */
+.p button.img::before,.p button.img::after,.vid::before,.vid::after{content:"";position:absolute;width:16px;height:16px;z-index:1;pointer-events:none;border:1.5px solid rgba(255,255,255,.85)}
+.p button.img::before,.vid::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.p button.img::after,.vid::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.meta{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:12px;align-items:baseline;margin-top:20px}
+.meta .num{font:italic 400 clamp(1.6rem,2.6vw,2.4rem)/1 var(--serif);color:var(--yellow)}
+.meta h3{margin:0;font:400 clamp(2rem,4.2vw,4rem)/.95 var(--serif);letter-spacing:-.02em}
+.meta .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:#bdbdbd}
+.meta .tags li{border:1px solid var(--line);padding:6px 10px;border-radius:999px;letter-spacing:.1em}
+.meta.side{margin-top:0;grid-template-columns:1fr}
+.meta.side .tags{grid-column:1}
+.meta.side .num{font-size:clamp(3rem,6vw,6rem)}
+.p-pair .b .meta h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+@media (max-width:820px){
+  .p>*,.p-left .media,.p-left .side,.p-right .side,.p-right .media,.p-pair .a,.p-pair .b{grid-column:1/-1}
+  .p-right .side{order:2;padding-top:0}
+  .meta.side{margin-top:20px;grid-template-columns:auto 1fr}.meta.side .tags{grid-column:2}.meta.side .num{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+  .p-pair{row-gap:70px}.p-pair .b{margin-top:0;width:min(100%,420px)}
+}
 
 /* ---------- compétences (fiche jaune) ---------- */
 .specs{background:var(--yellow);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;position:relative}
@@ -139,7 +160,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:calc(100%/7) calc(100%/8)}
 .blueprint .tl,.blueprint .bl{position:absolute;left:22px;font:500 clamp(14px,1.6vw,22px)/1.2 var(--mono);text-transform:uppercase}
 .blueprint .tl{top:18px}.blueprint .bl{bottom:18px}
-.blueprint svg{position:absolute;inset:16% 10%;width:80%;height:68%}
+.blueprint canvas{position:absolute;left:6%;right:6%;top:11%;bottom:13%;width:88%;height:76%}
+.blueprint .frame-no{position:absolute;right:22px;bottom:22px}
+.blueprint .hint{position:absolute;right:22px;top:22px;opacity:.7}
+@media (hover:none){.blueprint .hint{display:none}}
 .sheet{padding-bottom:30px}
 .sheet-top{display:flex;justify-content:space-between;align-items:flex-start}
 .sheet h2{margin:0;padding:10px 22px 0;font:900 clamp(2.2rem,6.2vw,6rem)/1 var(--sans);letter-spacing:-.045em}
@@ -255,19 +279,43 @@ dialog.lb::backdrop{background:transparent}
       <h2>Concepts <em>3D</em></h2>
       <p class="label">Blender</p>
     </div>
-    <div class="g3d">
-      <figure class="fig wide">
-        <div class="vid"><video controls playsinline preload="metadata" poster="images/skate-poster.jpg"><source src="images/skate.mp4" type="video/mp4">Ton navigateur ne peut pas lire cette vidéo.</video></div>
-        <figcaption><strong>Skate</strong><span class="label">Animation</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <button class="img" type="button" data-src="images/dice-scene.jpg" data-t="Dice" aria-label="Agrandir Dice"><img src="images/dice-scene.jpg" alt="Dés translucides dans des faisceaux de lumière" loading="lazy"></button>
-        <figcaption><strong>Dice</strong><span class="label">Rendu</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <button class="img" type="button" data-src="images/aurum.jpg" data-t="Forme abstraite" aria-label="Agrandir Forme abstraite"><img src="images/aurum.jpg" alt="Rubans dorés entrelacés sur fond noir" loading="lazy"></button>
-        <figcaption><strong>Forme abstraite</strong><span class="label">Rendu</span></figcaption>
-      </figure>
+    <div class="b3d">
+
+      <article class="p p-full">
+        <div class="fig-top label"><span>Fig. 01</span><span>Rendu — 1920 × 1080</span></div>
+        <button class="img" type="button" data-src="images/explosion.jpg" data-t="Explosion" aria-label="Agrandir Explosion"><img src="images/explosion.jpg" alt="Mur de briques qui explose dans une lumière rouge" loading="lazy" width="1920" height="1080"></button>
+        <div class="meta"><span class="num">01</span><h3>Explosion</h3><ul class="tags label"><li>Simulation</li><li>Éclairage</li><li>Brouillard volumétrique</li></ul></div>
+      </article>
+
+      <article class="p p-left">
+        <div class="media">
+          <div class="fig-top label"><span>Fig. 02</span><span>Rendu — profondeur de champ</span></div>
+          <button class="img" type="button" data-src="images/ville.jpg" data-t="Ville" aria-label="Agrandir Ville"><img src="images/ville.jpg" alt="Rue de ville miniature en vue plongeante, avec flou de profondeur" loading="lazy" width="1920" height="1080"></button>
+        </div>
+        <div class="meta side"><span class="num">02</span><h3>Ville</h3><ul class="tags label"><li>Environnement</li><li>Tilt-shift</li></ul></div>
+      </article>
+
+      <article class="p p-right">
+        <div class="meta side"><span class="num">03</span><h3>Dice</h3><ul class="tags label"><li>Matières translucides</li><li>Lumière</li></ul></div>
+        <div class="media">
+          <div class="fig-top label"><span>Fig. 03</span><span>Rendu</span></div>
+          <button class="img" type="button" data-src="images/dice-scene.jpg" data-t="Dice" aria-label="Agrandir Dice"><img src="images/dice-scene.jpg" alt="Dés translucides dans des faisceaux de lumière" loading="lazy" width="1600" height="900"></button>
+        </div>
+      </article>
+
+      <article class="p p-pair">
+        <div class="media a">
+          <div class="fig-top label"><span>Fig. 04</span><span>Rendu</span></div>
+          <button class="img" type="button" data-src="images/aurum.jpg" data-t="Forme abstraite" aria-label="Agrandir Forme abstraite"><img src="images/aurum.jpg" alt="Rubans dorés entrelacés sur fond noir" loading="lazy" width="808" height="632"></button>
+          <div class="meta"><span class="num">04</span><h3>Forme abstraite</h3><ul class="tags label"><li>Modélisation</li><li>Verre</li></ul></div>
+        </div>
+        <div class="media b">
+          <div class="fig-top label"><span>Fig. 05</span><span>Preview</span></div>
+          <div class="vid"><video autoplay muted loop playsinline preload="auto" poster="images/skate-poster.jpg" aria-label="Animation 3D d’un skateur sur une rampe"><source src="images/skate.mp4" type="video/mp4"></video></div>
+          <div class="meta"><span class="num">05</span><h3>Skate</h3><ul class="tags label"><li>Animation</li></ul></div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -275,18 +323,9 @@ dialog.lb::backdrop{background:transparent}
   <section class="specs" id="competences">
     <div class="blueprint">
       <div class="tl">LJ-01 Monteur<br>Post-production / 3D</div>
-      <svg viewBox="0 0 400 300" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true">
-        <rect x="60" y="90" width="200" height="130" rx="6"/>
-        <rect x="80" y="70" width="70" height="20"/>
-        <circle cx="300" cy="155" r="48"/><circle cx="300" cy="155" r="34" stroke-dasharray="5 5"/><circle cx="300" cy="155" r="12"/>
-        <path d="M260 120 L260 190"/>
-        <circle cx="105" cy="45" r="25"/><circle cx="105" cy="45" r="8"/>
-        <circle cx="185" cy="45" r="25"/><circle cx="185" cy="45" r="8"/>
-        <path d="M105 70 L115 90 M185 70 L175 90"/>
-        <path d="M80 120h60M80 132h60M80 144h60M80 156h60" stroke-width="1.5"/>
-        <rect x="170" y="115" width="70" height="50"/>
-        <path d="M120 220 L100 280 M160 220 L160 280 M200 220 L220 280" stroke-dasharray="3 6"/>
-      </svg>
+      <canvas id="cam" aria-label="Caméra 3D qui tourne selon la position de la souris" role="img"></canvas>
+      <div class="frame-no label" aria-hidden="true">Frame <span id="cam-f">0100</span> / 0200</div>
+      <div class="hint label" aria-hidden="true">← Bouge la souris →</div>
       <div class="bl">BTS audiovisuel 2026-2027<br>Seine-et-Marne (77)</div>
     </div>
     <div class="sheet">
@@ -465,7 +504,7 @@ addEventListener('resize',layout);
 go(0);
 
 /* ---------- images 3D : agrandir ---------- */
-document.querySelectorAll('.fig button.img').forEach(b=>b.onclick=()=>openLb(b.dataset.t,[b.dataset.src]));
+document.querySelectorAll('.p button.img').forEach(b=>b.onclick=()=>openLb(b.dataset.t,[b.dataset.src]));
 
 /* ---------- copier l'adresse ---------- */
 document.getElementById('copy').onclick = ()=>{
@@ -485,6 +524,42 @@ addEventListener('scroll',()=>requestAnimationFrame(updTc),{passive:true}); updT
 const navLinks = document.querySelectorAll('.top nav a:not(.brand)');
 const secIo = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-35% 0px -60% 0px'});
 ['films','trois-d','competences','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
+
+/* ---------- caméra 3D pilotée par la souris (fiche jaune) ----------
+   souris tout à gauche = frame 0001, tout à droite = frame 0200 */
+(function(){
+  const N = 200, cv = document.getElementById('cam'), ctx = cv.getContext('2d'), label = document.getElementById('cam-f');
+  const frames = new Array(N);
+  let cur = 99, shown = -1, W = 0, H = 0;
+  const src = i => `images/camera/${String(i+1).padStart(4,'0')}.webp`;
+  function size(){ const d = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); shown = -1; draw(); }
+  function nearest(i){ for(let k=0;k<N;k++){ if(frames[i-k]&&frames[i-k].complete&&frames[i-k].naturalWidth) return frames[i-k]; if(frames[i+k]&&frames[i+k].complete&&frames[i+k].naturalWidth) return frames[i+k]; } return null; }
+  function draw(){
+    const img = nearest(cur); if(!img) return;
+    const key = frames.indexOf(img); if(key===shown) return; shown = key;
+    const r = Math.min(W/img.naturalWidth, H/img.naturalHeight);
+    const w = img.naturalWidth*r, h = img.naturalHeight*r;
+    ctx.clearRect(0,0,W,H); ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+  }
+  function setFrame(i){ i = Math.max(0,Math.min(N-1,i)); if(i===cur) return; cur = i; label.textContent = String(i+1).padStart(4,'0'); requestAnimationFrame(draw); }
+  // chargement : d'abord une image sur 16, puis on remplit les trous
+  function load(){
+    const order = [], seen = new Set();
+    [16,8,4,2,1].forEach(st=>{ for(let i=0;i<N;i+=st) if(!seen.has(i)){ seen.add(i); order.push(i); } });
+    if(!seen.has(N-1)) order.splice(1,0,N-1);
+    let k = 0; const next = ()=>{ if(k>=order.length) return; const i = order[k++]; const im = new Image(); im.decoding='async'; im.onload = im.onerror = ()=>{ if(Math.abs(i-cur)<20) { shown=-1; draw(); } next(); }; im.src = src(i); frames[i] = im; };
+    for(let c=0;c<6;c++) next();
+  }
+  const io = new IntersectionObserver(es=>{ if(es[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'1200px 0px'});
+  io.observe(cv);
+  addEventListener('resize',size); size();
+  // ordinateur : position horizontale de la souris
+  addEventListener('pointermove',e=>{ if(e.pointerType==='mouse'||e.pointerType==='pen') setFrame(Math.round(e.clientX/Math.max(1,innerWidth-1)*(N-1))); },{passive:true});
+  // tactile : la caméra tourne avec le défilement
+  if(matchMedia('(hover: none)').matches){
+    addEventListener('scroll',()=>{ const r = cv.getBoundingClientRect(); const t = 1-(r.top+r.height)/(innerHeight+r.height); setFrame(Math.round(Math.max(0,Math.min(1,t))*(N-1))); },{passive:true});
+  }
+})();
 
 /* ---------- apparition au défilement ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
