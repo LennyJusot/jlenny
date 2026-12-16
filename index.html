@@ -86,6 +86,32 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .shead p{margin:0;max-width:340px;text-align:right;color:#bdbdbd}
 @media (max-width:700px){.shead{grid-template-columns:1fr}.shead p{text-align:left}}
 
+/* ---------- showreel ---------- */
+.reel{border-bottom:1px solid var(--line)}
+.reel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:12px 22px;border-bottom:1px solid var(--line)}
+.reel-bar .no,.reel-bar .dim{color:#9a9a9a}
+.reel-bar h2{margin:0;font:400 clamp(1.8rem,3.4vw,3rem)/1 var(--serif);letter-spacing:-.01em}
+.reel-screen{position:relative;background:#000;aspect-ratio:16/9;max-height:calc(100vh - 110px);max-height:calc(100svh - 110px);width:100%;margin:0 auto;overflow:hidden}
+.reel-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.sound{all:unset;cursor:pointer;position:absolute;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,26px);display:flex;align-items:center;gap:10px;
+  padding:10px 14px 10px 12px;border:1px solid rgba(255,255,255,.55);background:rgba(10,10,10,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#fff;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.sound:hover{background:#fff;color:var(--ink);border-color:#fff}
+.sound svg{width:18px;height:18px}
+.sound .waves{display:none}
+.sound[aria-pressed="true"] .waves{display:inline}
+.sound[aria-pressed="true"] .cross{display:none}
+.sound[aria-pressed="true"]{border-color:var(--yellow)}
+.sound .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.sound .eq i{width:2px;height:3px;background:currentColor;transition:height .2s}
+.sound[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}
+.sound[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.3s}
+.sound[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}
+.sound[aria-pressed="true"] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.sound::before,.sound::after{content:"";position:absolute;width:6px;height:6px;background:currentColor}
+.sound::before{top:-1px;left:-1px}.sound::after{bottom:-1px;right:-1px}
+
 /* ---------- courts métrages : carrousel ---------- */
 .work{background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
 .work .shead{border-color:var(--line-dark)}
@@ -212,6 +238,7 @@ dialog.lb::backdrop{background:transparent}
     <div class="star" aria-hidden="true">★</div>
     <nav aria-label="Sections">
       <a class="brand" href="#top">Lenny Jusot.</a>
+      <a href="#showreel">Showreel</a>
       <a href="#films">Courts métrages</a>
       <a href="#trois-d">Concepts 3D</a>
       <a href="#competences">Compétences</a>
@@ -231,10 +258,27 @@ dialog.lb::backdrop{background:transparent}
     </div>
   </section>
 
+  <!-- ================= SHOWREEL ================= -->
+  <section class="reel" id="showreel">
+    <div class="reel-bar">
+      <span class="label no">01</span>
+      <h2>Showreel <em>3D &amp; FX</em></h2>
+      <span class="label dim">00:47</span>
+    </div>
+    <div class="reel-screen">
+      <video id="reel" src="images/showreel.mp4" poster="images/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel visual 3D et effets spéciaux de Lenny Jusot"></video>
+      <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Activer le son">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="cross" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></svg>
+        <span class="txt">Son off</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </section>
+
   <!-- ================= COURTS MÉTRAGES ================= -->
   <section class="work" id="films">
     <div class="wbar">
-      <span class="label no">01</span>
+      <span class="label no">02</span>
       <h2>Courts métrages</h2>
       <div class="ctrl">
         <span class="label" id="count">01 / 04</span>
@@ -257,7 +301,7 @@ dialog.lb::backdrop{background:transparent}
   <!-- ================= CONCEPTS 3D ================= -->
   <section class="trois" id="trois-d">
     <div class="shead">
-      <span class="label no">02</span>
+      <span class="label no">03</span>
       <h2>Concepts <em>3D</em></h2>
       <p class="label">Blender</p>
     </div>
@@ -502,7 +546,7 @@ function updTc(){
 addEventListener('scroll',()=>requestAnimationFrame(updTc),{passive:true}); updTc();
 const navLinks = document.querySelectorAll('.top nav a:not(.brand)');
 const secIo = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-35% 0px -60% 0px'});
-['films','trois-d','competences','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
+['showreel','films','trois-d','competences','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
 
 /* ---------- caméra 3D pilotée par la souris (fiche jaune) ----------
    souris tout à gauche = frame 0001, tout à droite = frame 0200 */
@@ -538,6 +582,22 @@ const secIo = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) 
   if(matchMedia('(hover: none)').matches){
     addEventListener('scroll',()=>{ const r = cv.getBoundingClientRect(); const t = 1-(r.top+r.height)/(innerHeight+r.height); setFrame(Math.round(Math.max(0,Math.min(1,t))*(N-1))); },{passive:true});
   }
+})();
+
+/* ---------- showreel : lecture en boucle + bouton son ---------- */
+(function(){
+  const v = document.getElementById('reel'), b = document.getElementById('sound'), txt = b.querySelector('.txt');
+  v.muted = true;
+  const tryPlay = ()=>v.play().catch(()=>{});
+  b.addEventListener('click',()=>{
+    v.muted = !v.muted;
+    if(!v.muted){ v.volume = 1; tryPlay(); }
+    b.setAttribute('aria-pressed', String(!v.muted));
+    b.setAttribute('aria-label', v.muted ? 'Activer le son' : 'Couper le son');
+    txt.textContent = v.muted ? 'Son off' : 'Son on';
+  });
+  // pause quand la vidéo n'est plus à l'écran, reprise quand elle revient
+  new IntersectionObserver(es=>{ es[0].isIntersecting ? tryPlay() : v.pause(); },{threshold:.15}).observe(v);
 })();
 
 /* ---------- apparition au défilement ---------- */
