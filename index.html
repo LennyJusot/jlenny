@@ -115,42 +115,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .giant span{display:inline-block;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .4s}
 .giant.out span{transform:translateY(40%);opacity:0}
 
-/* ---------- concepts 3D : présentation façon Behance ---------- */
+/* ---------- concepts 3D : grille carrée ---------- */
 .trois{border-bottom:1px solid var(--line)}
-.b3d{display:flex;flex-direction:column;gap:clamp(80px,12vw,200px);padding:clamp(50px,8vw,130px) clamp(20px,5.5vw,90px) clamp(80px,10vw,160px)}
-.p{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,2vw,32px);align-items:end}
-.p-full>*{grid-column:1/-1}
-.p-left .media{grid-column:1/9}.p-left .side{grid-column:10/13}
-.p-right .side{grid-column:1/4;align-self:start;padding-top:40px}.p-right .media{grid-column:5/13}
-.p-pair{align-items:start}
-.p-pair .a{grid-column:2/8}
-.p-pair .b{grid-column:9/12;margin-top:clamp(60px,14vw,240px)}
-.fig-top{display:flex;justify-content:space-between;gap:12px;color:#8d8d8d;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.p button.img{all:unset;grid-column:1/-1;cursor:zoom-in;display:block;position:relative;overflow:hidden;background:#000;width:100%}
-.p button.img img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.p button.img:hover img{transform:scale(1.025)}
-.p button.img:focus-visible{outline-offset:4px}
-/* repères en coin, façon planche */
-.p button.img::before,.p button.img::after,.vid::before,.vid::after{content:"";position:absolute;width:16px;height:16px;z-index:1;pointer-events:none;border:1.5px solid rgba(255,255,255,.85)}
-.p button.img::before,.vid::before{top:10px;left:10px;border-right:0;border-bottom:0}
-.p button.img::after,.vid::after{bottom:10px;right:10px;border-left:0;border-top:0}
-.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.meta{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:12px;align-items:baseline;margin-top:20px}
-.meta .num{font:italic 400 clamp(1.6rem,2.6vw,2.4rem)/1 var(--serif);color:var(--yellow)}
-.meta h3{margin:0;font:400 clamp(2rem,4.2vw,4rem)/.95 var(--serif);letter-spacing:-.02em}
-.meta .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:#bdbdbd}
-.meta .tags li{border:1px solid var(--line);padding:6px 10px;border-radius:999px;letter-spacing:.1em}
-.meta.side{margin-top:0;grid-template-columns:1fr}
-.meta.side .tags{grid-column:1}
-.meta.side .num{font-size:clamp(3rem,6vw,6rem)}
-.p-pair .b .meta h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
-@media (max-width:820px){
-  .p>*,.p-left .media,.p-left .side,.p-right .side,.p-right .media,.p-pair .a,.p-pair .b{grid-column:1/-1}
-  .p-right .side{order:2;padding-top:0}
-  .meta.side{margin-top:20px;grid-template-columns:auto 1fr}.meta.side .tags{grid-column:2}.meta.side .num{font-size:clamp(1.6rem,2.6vw,2.4rem)}
-  .p-pair{row-gap:70px}.p-pair .b{margin-top:0;width:min(100%,420px)}
-}
+.grid3d{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:5px}
+@media (max-width:1100px){.grid3d{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.grid3d{grid-template-columns:repeat(2,1fr)}}
+.cell{all:unset;position:relative;aspect-ratio:1;overflow:hidden;cursor:zoom-in;background:#0b0b0b;border-radius:3px}
+.cell img,.cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .4s}
+.cell:hover img,.cell:hover video{transform:scale(1.05)}
+.cell:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+.cell .ico{position:absolute;top:12px;left:12px;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .3s}
+.cell .ico svg{width:15px;height:15px}
+.cell .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;display:flex;flex-direction:column;gap:4px;
+  background:linear-gradient(to top,rgba(0,0,0,.82),transparent);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.cell .cap strong{font:400 clamp(1.2rem,1.7vw,1.6rem)/1.1 var(--serif)}
+.cell .cap span{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfcfcf}
+.cell:hover .ico,.cell:focus-visible .ico,.cell:hover .cap,.cell:focus-visible .cap{opacity:1;transform:none}
+@media (hover:none){.cell .ico,.cell .cap{opacity:1;transform:none}.cell .cap{padding:30px 10px 10px}.cell .cap strong{font-size:1.05rem}.cell .cap span{font-size:9px}}
 
 /* ---------- compétences (fiche jaune) ---------- */
 .specs{background:var(--yellow);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;position:relative}
@@ -209,7 +190,8 @@ dialog.lb::backdrop{background:transparent}
 .lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
 .lb-bot{border-bottom:0;border-top:1px solid var(--line)}
 .lb-img{position:relative;display:grid;place-items:center;padding:16px;min-height:0}
-.lb-img img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-img img,.lb-img video{max-width:100%;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);object-fit:contain}
+.lb-img [hidden]{display:none}
 .lb button{all:unset;cursor:pointer;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line)}
 .lb button:hover{background:var(--white);color:var(--ink)}
 
@@ -279,43 +261,32 @@ dialog.lb::backdrop{background:transparent}
       <h2>Concepts <em>3D</em></h2>
       <p class="label">Blender</p>
     </div>
-    <div class="b3d">
-
-      <article class="p p-full">
-        <div class="fig-top label"><span>Fig. 01</span><span>Rendu — 1920 × 1080</span></div>
-        <button class="img" type="button" data-src="images/explosion.jpg" data-t="Explosion" aria-label="Agrandir Explosion"><img src="images/explosion.jpg" alt="Mur de briques qui explose dans une lumière rouge" loading="lazy" width="1920" height="1080"></button>
-        <div class="meta"><span class="num">01</span><h3>Explosion</h3><ul class="tags label"><li>Simulation</li><li>Éclairage</li><li>Brouillard volumétrique</li></ul></div>
-      </article>
-
-      <article class="p p-left">
-        <div class="media">
-          <div class="fig-top label"><span>Fig. 02</span><span>Rendu — profondeur de champ</span></div>
-          <button class="img" type="button" data-src="images/ville.jpg" data-t="Ville" aria-label="Agrandir Ville"><img src="images/ville.jpg" alt="Rue de ville miniature en vue plongeante, avec flou de profondeur" loading="lazy" width="1920" height="1080"></button>
-        </div>
-        <div class="meta side"><span class="num">02</span><h3>Ville</h3><ul class="tags label"><li>Environnement</li><li>Tilt-shift</li></ul></div>
-      </article>
-
-      <article class="p p-right">
-        <div class="meta side"><span class="num">03</span><h3>Dice</h3><ul class="tags label"><li>Matières translucides</li><li>Lumière</li></ul></div>
-        <div class="media">
-          <div class="fig-top label"><span>Fig. 03</span><span>Rendu</span></div>
-          <button class="img" type="button" data-src="images/dice-scene.jpg" data-t="Dice" aria-label="Agrandir Dice"><img src="images/dice-scene.jpg" alt="Dés translucides dans des faisceaux de lumière" loading="lazy" width="1600" height="900"></button>
-        </div>
-      </article>
-
-      <article class="p p-pair">
-        <div class="media a">
-          <div class="fig-top label"><span>Fig. 04</span><span>Rendu</span></div>
-          <button class="img" type="button" data-src="images/aurum.jpg" data-t="Forme abstraite" aria-label="Agrandir Forme abstraite"><img src="images/aurum.jpg" alt="Rubans dorés entrelacés sur fond noir" loading="lazy" width="808" height="632"></button>
-          <div class="meta"><span class="num">04</span><h3>Forme abstraite</h3><ul class="tags label"><li>Modélisation</li><li>Verre</li></ul></div>
-        </div>
-        <div class="media b">
-          <div class="fig-top label"><span>Fig. 05</span><span>Preview</span></div>
-          <div class="vid"><video autoplay muted loop playsinline preload="auto" poster="images/skate-poster.jpg" aria-label="Animation 3D d’un skateur sur une rampe"><source src="images/skate.mp4" type="video/mp4"></video></div>
-          <div class="meta"><span class="num">05</span><h3>Skate</h3><ul class="tags label"><li>Animation</li></ul></div>
-        </div>
-      </article>
-
+    <div class="grid3d" id="grid3d">
+      <button class="cell" type="button" data-i="0" aria-label="Voir Explosion en grand">
+        <img src="images/explosion.jpg" alt="Mur de briques qui explose dans une lumière rouge" loading="lazy">
+        <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 12l3.5-4 2.5 3 1.5-1.5L13 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span class="cap"><strong>Explosion</strong><span>Simulation, éclairage</span></span>
+      </button>
+      <button class="cell" type="button" data-i="1" aria-label="Voir Ville en grand">
+        <img src="images/ville.jpg" alt="Rue de ville miniature en vue plongeante, avec flou de profondeur" loading="lazy">
+        <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 12l3.5-4 2.5 3 1.5-1.5L13 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span class="cap"><strong>Ville</strong><span>Environnement, tilt-shift</span></span>
+      </button>
+      <button class="cell" type="button" data-i="2" aria-label="Voir Dice en grand">
+        <img src="images/dice-scene.jpg" alt="Dés translucides dans des faisceaux de lumière" loading="lazy">
+        <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 12l3.5-4 2.5 3 1.5-1.5L13 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span class="cap"><strong>Dice</strong><span>Matières translucides</span></span>
+      </button>
+      <button class="cell" type="button" data-i="3" aria-label="Voir Forme abstraite en grand">
+        <img src="images/aurum.jpg" alt="Rubans dorés entrelacés sur fond noir" loading="lazy">
+        <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 12l3.5-4 2.5 3 1.5-1.5L13 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span class="cap"><strong>Forme abstraite</strong><span>Modélisation, verre</span></span>
+      </button>
+      <button class="cell" type="button" data-i="4" aria-label="Voir Skate en grand">
+        <video src="images/skate.mp4" autoplay muted loop playsinline preload="auto" poster="images/skate-poster.jpg" aria-label="Animation 3D d’un skateur sur une rampe"></video>
+        <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M11.5 7l3.5-2v6l-3.5-2z" fill="currentColor"/></svg></span>
+        <span class="cap"><strong>Skate</strong><span>Animation</span></span>
+      </button>
     </div>
   </section>
 
@@ -385,7 +356,7 @@ dialog.lb::backdrop{background:transparent}
 <dialog class="lb" id="lb" aria-label="Visionneuse d'images">
   <div class="lb-in">
     <div class="lb-top label"><span id="lb-title"></span><button type="button" id="lb-close">Fermer ✕</button></div>
-    <div class="lb-img"><img id="lb-img" alt=""></div>
+    <div class="lb-img"><img id="lb-img" alt=""><video id="lb-vid" muted loop playsinline autoplay hidden></video></div>
     <div class="lb-bot label"><button type="button" id="lb-prev">← Préc.</button><span id="lb-count"></span><button type="button" id="lb-next">Suiv. →</button></div>
   </div>
 </dialog>
@@ -421,14 +392,21 @@ const pad2 = n=>String(n).padStart(2,'0');
 /* ---------- visionneuse ---------- */
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
 let lbList = [], lbI = 0, lbName = '';
-function lbShow(){ lbImg.src = lbList[lbI]; lbImg.alt = `${lbName}, image ${lbI+1}`; document.getElementById('lb-count').textContent = `${pad2(lbI+1)} / ${pad2(lbList.length)}`;
+const lbVid = document.getElementById('lb-vid');
+function lbShow(){ const it = lbList[lbI], src = typeof it==='string' ? it : it.src, name = typeof it==='string' ? lbName : it.t;
+  document.getElementById('lb-title').textContent = name;
+  const isVid = /\.mp4$/i.test(src);
+  lbImg.hidden = isVid; lbVid.hidden = !isVid;
+  if(isVid){ lbImg.removeAttribute('src'); if(lbVid.getAttribute('src')!==src) lbVid.src = src; lbVid.play().catch(()=>{}); }
+  else{ lbVid.pause(); lbImg.src = src; lbImg.alt = `${name}, image ${lbI+1}`; } document.getElementById('lb-count').textContent = `${pad2(lbI+1)} / ${pad2(lbList.length)}`;
   document.getElementById('lb-prev').style.visibility = document.getElementById('lb-next').style.visibility = lbList.length>1?'visible':'hidden'; }
 function openLb(name,list,start=0){ lbName=name; lbList=list; lbI=start; document.getElementById('lb-title').textContent=name; lbShow(); lb.showModal ? lb.showModal() : lb.setAttribute('open',''); }
-function closeLb(){ lb.close ? lb.close() : lb.removeAttribute('open'); }
+function closeLb(){ lbVid.pause(); lb.close ? lb.close() : lb.removeAttribute('open'); }
 document.getElementById('lb-close').onclick = closeLb;
 document.getElementById('lb-prev').onclick = ()=>{ lbI=(lbI-1+lbList.length)%lbList.length; lbShow(); };
 document.getElementById('lb-next').onclick = ()=>{ lbI=(lbI+1)%lbList.length; lbShow(); };
 lb.addEventListener('click',e=>{ if(e.target.classList.contains('lb-img')) closeLb(); });
+lb.addEventListener('close',()=>lbVid.pause());
 lb.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') document.getElementById('lb-next').click(); if(e.key==='ArrowLeft') document.getElementById('lb-prev').click(); });
 
 /* ---------- carrousel des films ---------- */
@@ -503,8 +481,9 @@ stage.addEventListener('touchend',e=>{ if(sx===null)return; const dx=e.changedTo
 addEventListener('resize',layout);
 go(0);
 
-/* ---------- images 3D : agrandir ---------- */
-document.querySelectorAll('.p button.img').forEach(b=>b.onclick=()=>openLb(b.dataset.t,[b.dataset.src]));
+/* ---------- grille 3D : clic = format d'origine dans la visionneuse ---------- */
+const G3D = [...document.querySelectorAll('#grid3d .cell')].map(c=>({ src:(c.querySelector('img')||c.querySelector('video')).getAttribute('src'), t:c.querySelector('.cap strong').textContent }));
+document.querySelectorAll('#grid3d .cell').forEach(c=>c.onclick=()=>openLb('Concepts 3D', G3D, +c.dataset.i));
 
 /* ---------- copier l'adresse ---------- */
 document.getElementById('copy').onclick = ()=>{
