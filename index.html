@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lenny Jusot — Portfolio montage, post-production & 3D</title>
-<meta name="description" content="Portfolio de Lenny Jusot, étudiant en BTS audiovisuel option montage et post-production. Courts métrages, concepts 3D. Recherche une alternance.">
+<title>Lenny Jusot — Visual artist, 3D, Motion & FX</title>
+<meta name="description" content="Portfolio de Lenny Jusot, visual artist 3D, motion et FX. Courts métrages, art 3D, showreel. Recherche une alternance sur Paris.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Cpath d='M22 14v35h22' fill='none' stroke='%23f4f2ee' stroke-width='3'/%3E%3Cpath d='M16 14h12M44 43v8' fill='none' stroke='%23f4f2ee' stroke-width='2'/%3E%3Crect x='47' y='13' width='5' height='5' fill='%23f2d31b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +69,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .cells{display:grid;grid-template-columns:14px 1fr 1fr auto;border-top:1px solid var(--line)}
 .cells>*{padding:16px 22px;border-right:1px solid var(--line);font-size:13px;line-height:1.5;color:#dedede}
 .cells .tab{padding:0;background:var(--white)}
+.cells .school{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d8d}
 .avail{display:flex;gap:10px;align-items:flex-start}
 .avail::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
@@ -89,7 +90,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 /* ---------- showreel ---------- */
 .reel{border-bottom:1px solid var(--line)}
 .reel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:12px 22px;border-bottom:1px solid var(--line)}
-.reel-bar .no,.reel-bar .dim{color:#9a9a9a}
+.reel-bar .no{color:#9a9a9a}
+.reel-bar .yt{text-decoration:none;border:1px solid var(--line);padding:9px 12px;white-space:nowrap;transition:background .2s,color .2s}
+.reel-bar .yt:hover{background:var(--white);color:var(--ink)}
+@media (max-width:560px){.reel-bar{grid-template-columns:auto 1fr}.reel-bar .yt{grid-column:1/-1;justify-self:start}}
 .reel-bar h2{margin:0;font:400 clamp(1.8rem,3.4vw,3rem)/1 var(--serif);letter-spacing:-.01em}
 .reel-screen{position:relative;background:#000;aspect-ratio:16/9;width:100%;overflow:hidden}
 .reel-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -192,6 +196,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .status{background:#cfcfcf;color:var(--ink);padding:10px 18px;font-size:clamp(.95rem,1.8vw,1.5rem);letter-spacing:.06em;
   -webkit-mask:radial-gradient(circle,#000 1.4px,transparent 1.7px) 0 0/3.6px 3.6px;mask:radial-gradient(circle,#000 1.4px,transparent 1.7px) 0 0/3.6px 3.6px}
 .zone{font-size:clamp(1.3rem,3.2vw,2.8rem)}
+.contact .loc{font-family:var(--mono);color:#8d8d8d;margin:14px 0 0}
 .contact .msg{font:400 14px/1.7 var(--mono);text-transform:none;color:#cfcfcf;max-width:620px;margin:clamp(20px,2.6vw,32px) 0 0}
 .contact .links{margin-top:22px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
 .contact .links a,.contact .links button{all:unset;cursor:pointer;border-bottom:1px solid var(--line);padding-bottom:4px}
@@ -228,8 +233,8 @@ dialog.lb::backdrop{background:transparent}
 </head>
 <body>
 
-<div class="rail l" aria-hidden="true"><span>Projet : Portfolio Lenny Jusot</span></div>
-<div class="rail r" aria-hidden="true"><span>BTS audiovisuel / Montage et post-production / 2026-2027</span></div>
+<div class="rail l" aria-hidden="true"><span>3D, Motion &amp; FX</span></div>
+<div class="rail r" aria-hidden="true"><span>Visual artist</span></div>
 
 <div class="page">
 
@@ -238,9 +243,9 @@ dialog.lb::backdrop{background:transparent}
     <div class="star" aria-hidden="true">★</div>
     <nav aria-label="Sections">
       <a class="brand" href="#top">Lenny Jusot.</a>
-      <a href="#showreel">Showreel</a>
       <a href="#films">Courts métrages</a>
-      <a href="#trois-d">Concepts 3D</a>
+      <a href="#trois-d">Art</a>
+      <a href="#showreel">Showreel</a>
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -252,33 +257,16 @@ dialog.lb::backdrop{background:transparent}
     <h1>Lenny <em>Jusot</em></h1>
     <div class="cells">
       <div class="tab" aria-hidden="true"></div>
-      <div>BTS audiovisuel, option montage et post-production.<br>Montage, effets visuels et animation 3D.</div>
+      <div>BTS audiovisuel, option montage et post-production, 2026-2027.<span class="school">Formation : école Pariscomsup</span></div>
       <div class="avail">Je recherche une alternance en audiovisuel ou communication.</div>
       <a class="cta" href="#contact">Me contacter</a>
-    </div>
-  </section>
-
-  <!-- ================= SHOWREEL ================= -->
-  <section class="reel" id="showreel">
-    <div class="reel-bar">
-      <span class="label no">01</span>
-      <h2>Showreel <em>3D &amp; FX</em></h2>
-      <span class="label dim">00:47</span>
-    </div>
-    <div class="reel-screen">
-      <video id="reel" src="images/showreel.mp4" poster="images/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel visual 3D et effets spéciaux de Lenny Jusot"></video>
-      <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Activer le son">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="cross" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></svg>
-        <span class="txt">Son off</span>
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </button>
     </div>
   </section>
 
   <!-- ================= COURTS MÉTRAGES ================= -->
   <section class="work" id="films">
     <div class="wbar">
-      <span class="label no">02</span>
+      <span class="label no">01</span>
       <h2>Courts métrages</h2>
       <div class="ctrl">
         <span class="label" id="count">01 / 04</span>
@@ -298,11 +286,11 @@ dialog.lb::backdrop{background:transparent}
     <div class="giant" id="giant" aria-hidden="true"><span></span></div>
   </section>
 
-  <!-- ================= CONCEPTS 3D ================= -->
+  <!-- ================= ART (3D) ================= -->
   <section class="trois" id="trois-d">
     <div class="shead">
-      <span class="label no">03</span>
-      <h2>Concepts <em>3D</em></h2>
+      <span class="label no">02</span>
+      <h2>Art</h2>
       <p class="label">Blender</p>
     </div>
     <div class="grid3d" id="grid3d">
@@ -334,14 +322,29 @@ dialog.lb::backdrop{background:transparent}
     </div>
   </section>
 
+  <!-- ================= SHOWREEL ================= -->
+  <section class="reel" id="showreel">
+    <div class="reel-bar">
+      <span class="label no">03</span>
+      <h2>Showreel <em>3D &amp; FX</em></h2>
+      <a class="yt label" href="https://youtu.be/wv82GQgHmEc" target="_blank" rel="noopener">Voir sur YouTube ↗</a>
+    </div>
+    <div class="reel-screen">
+      <video id="reel" src="images/showreel.mp4" poster="images/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel visual 3D et effets spéciaux de Lenny Jusot"></video>
+      <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Activer le son">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="cross" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></svg>
+        <span class="txt">Son off</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </section>
+
   <!-- ================= COMPÉTENCES ================= -->
   <section class="specs" id="competences">
     <div class="blueprint">
       <div class="tl">LJ-01 Monteur<br>Post-production / 3D</div>
       <canvas id="cam" aria-label="Caméra 3D qui tourne selon la position de la souris" role="img"></canvas>
       <div class="frame-no label" aria-hidden="true">Frame <span id="cam-f">0100</span> / 0200</div>
-      <div class="hint label" aria-hidden="true">← Bouge la souris →</div>
-      <div class="bl">BTS audiovisuel 2026-2027<br>Seine-et-Marne (77)</div>
     </div>
     <div class="sheet">
       <div class="sheet-top"><h2>Compétences</h2><div class="barcode" aria-hidden="true"></div></div>
@@ -355,7 +358,6 @@ dialog.lb::backdrop{background:transparent}
       <div class="band">Langues</div>
       <ul>
         <li>Anglais — B2</li>
-        <li>Espagnol — niveau lycée</li>
       </ul>
       <div class="band">Centres d’intérêt</div>
       <ul>
@@ -369,16 +371,12 @@ dialog.lb::backdrop{background:transparent}
   <!-- ================= CONTACT ================= -->
   <section class="contact dots" id="contact">
     <div>
-      <div class="row">
-        <div class="hatch" aria-hidden="true"></div>
-        <div class="name">Lenny Jusot</div>
-      </div>
-      <div class="sub">Montage / Post-prod / 3D</div>
+      <div class="sub">Montage / 3D / Motion / FX</div>
       <div class="row">
         <div class="status">Statut : recherche alternance</div>
-        <div class="zone">77.</div>
+        <div class="zone">Paris (75).</div>
       </div>
-      <p class="msg">Je cherche une alternance dans l’audiovisuel ou la communication. Passionné par le travail de l’image, je m’exerce déjà sur des logiciels de montage (formation autodidacte). L’alternance me permettra d’apprendre en cours tout en gagnant de l’expérience en entreprise, ce qui me semble la meilleure façon de préparer mon entrée dans le monde professionnel.</p>
+      <p class="loc label">Basé en Seine-et-Marne (77)</p>
       <div class="links">
         <a class="main" href="mailto:jusotlenny@gmail.com?subject=Alternance%20audiovisuel">Écrire un email</a>
         <button type="button" id="copy">Copier l’adresse</button>
@@ -390,7 +388,7 @@ dialog.lb::backdrop{background:transparent}
   </section>
 
   <footer class="label">
-    <span>BTS Audiovisuel : option montage et post-production, 2026-2027</span>
+    <span>© <span id="year"></span> Lenny Jusot</span>
     <a href="mailto:jusotlenny@gmail.com?subject=Alternance%20audiovisuel">jusotlenny@gmail.com</a>
     <a href="#top">Haut de page ↑</a>
   </footer>
@@ -527,7 +525,7 @@ go(0);
 
 /* ---------- grille 3D : clic = format d'origine dans la visionneuse ---------- */
 const G3D = [...document.querySelectorAll('#grid3d .cell')].map(c=>({ src:(c.querySelector('img')||c.querySelector('video')).getAttribute('src'), t:c.querySelector('.cap strong').textContent }));
-document.querySelectorAll('#grid3d .cell').forEach(c=>c.onclick=()=>openLb('Concepts 3D', G3D, +c.dataset.i));
+document.querySelectorAll('#grid3d .cell').forEach(c=>c.onclick=()=>openLb('Art', G3D, +c.dataset.i));
 
 /* ---------- copier l'adresse ---------- */
 document.getElementById('copy').onclick = ()=>{
@@ -599,6 +597,8 @@ const secIo = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) 
   // pause quand la vidéo n'est plus à l'écran, reprise quand elle revient
   new IntersectionObserver(es=>{ es[0].isIntersecting ? tryPlay() : v.pause(); },{threshold:.15}).observe(v);
 })();
+
+document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- apparition au défilement ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
