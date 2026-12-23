@@ -10,7 +10,6 @@ let mx=-1, my=-1, maj=()=>{}; const t0 = performance.now();
 if($('#liste-films')) $('#liste-films').innerHTML = FILMS.map((f,i)=>`<article class="film f${i%4+1} ${i%2?'d':''}" id="${f.id}"><a href="film.html#${f.id}" data-explore><span class="k ancre"></span><span class="cadre">${img(f.images[0],'Image du film '+f.titre)}</span><span class="nom">${f.titre}</span><span class="quoi">${f.role}</span><span class="tag">explore more</span></a></article>`).join('');
 if($('#projets')) $('#projets').innerHTML = FILMS.map(f=>`<section class="projet" id="${f.id}"><h2>${f.titre}</h2><div class="une"><a class="lire" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener" data-yt="${f.youtube}" data-titre="${f.titre}">${img(f.images[0],'Image du film '+f.titre)}<span>Lire le film</span></a><div>${f.info.map(t=>`<p>${t}</p>`).join('')}<p><a class="lien" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener">Voir sur YouTube</a></p></div></div><div class="vues">${f.images.slice(1).map((im,i)=>img(im,`${f.titre}, image ${i+2}`,im[2]>im[1]?'haute':'')).join('')}</div></section>`).join('');
 if($('#liste-art')) $('#liste-art').innerHTML = ART.map((p,i)=>`<li class="${i?'':'on'}"><button type="button" data-art="${i}" data-explore><span class="nom">${p.titre}</span><span class="oe">${img(p.image,p.alt)}</span><span class="tag">explore more</span></button></li>`).join('');
-if($('#tl')) $('#tl').insertAdjacentHTML('afterbegin',`<div class="fait"></div><a href="#debut"><span class="k"></span><span>${$('#tl').dataset.debut}</span></a>`+FILMS.map(f=>`<a href="#${f.id}"><span class="k"></span><span>${f.titre}</span></a>`).join('')+'<div class="lect"><span class="tc"></span></div>');
 
 /* ---------- encadré « explore more » qui suit la souris ---------- */
 if(souris){
@@ -102,32 +101,13 @@ function suit(){
   films.forEach((f,k)=>f.classList.toggle('on',y>=ys[k]-4));
 }
 
-/* ---------- timeline ---------- */
-const tl=$('#tl'); let S=[], X=[];
-const maxi=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
-const but=el=>el.id==='debut'?0:clamp(el.getBoundingClientRect().top+scrollY-(el.matches('.film')?innerHeight*.24:-innerHeight*.12),0,maxi());
-if(tl){
-  const lect=tl.querySelector('.lect'), fait=tl.querySelector('.fait'), tc=tl.querySelector('.tc'), liens=[...tl.querySelectorAll('a')], cibles=liens.map(a=>$(a.getAttribute('href'))), d2=n=>String(n).padStart(2,'0');
-  const interp=(v,A,B)=>{ for(let i=1;i<A.length;i++) if(v<=A[i]||i===A.length-1) return B[i-1]+(B[i]-B[i-1])*clamp((v-A[i-1])/Math.max(1,A[i]-A[i-1]),0,1); };
-  tl.place=()=>{ S=cibles.map(but); S.push(maxi()); const w=tl.clientWidth; X=S.map(s=>s/maxi()*w); const m=innerWidth>760?100:30; X[X.length-2]=Math.min(X.at(-2),w-(innerWidth>760?44:14)); for(let i=X.length-3;i>0;i--) X[i]=Math.min(X[i],X[i+1]-m); liens.forEach((a,i)=>a.style.left=X[i]+'px'); };
-  tl.maj=()=>{ const x=interp(scrollY,S,X), fr=Math.round(scrollY/maxi()*180*24); lect.style.transform=`translateX(${x}px)`; fait.style.transform=`scaleX(${x/tl.clientWidth})`;
-    tc.textContent=`00:${d2(fr/1440|0)}:${d2((fr/24|0)%60)}:${d2(fr%24)}`; let c=0; S.slice(0,-1).forEach((s,i)=>{ if(scrollY>=s-innerHeight*.3) c=i; }); if(scrollY<innerHeight*.3) c=0; liens.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')); };
-  let gl=null, bouge=false; const vers=e=>interp(e.clientX-tl.getBoundingClientRect().left,X,S);
-  tl.addEventListener('pointerdown',e=>{ gl=e.clientX; bouge=false; });
-  addEventListener('pointermove',e=>{ if(gl===null||(!bouge&&Math.abs(e.clientX-gl)<5)) return; bouge=true; tl.classList.add('scrub'); scrollTo({top:vers(e),behavior:'instant'}); });
-  addEventListener('pointerup',e=>{ if(gl===null) return; if(!bouge&&!e.target.closest('.tl a')) scrollTo({top:vers(e),behavior:calme?'auto':'smooth'}); gl=null; tl.classList.remove('scrub'); });
-  addEventListener('pointercancel',()=>{ gl=null; tl.classList.remove('scrub'); });
-  tl.addEventListener('dragstart',e=>e.preventDefault());
-  tl.addEventListener('click',e=>{ const a=e.target.closest('a'); if(!a) return; e.preventDefault(); if(bouge) return; scrollTo({top:but($(a.getAttribute('href'))),behavior:calme?'auto':'smooth'}); });
-}
-
 /* ---------- boucle ---------- */
-const suivi=()=>{ suit(); tl?.maj(); maj(); };
-function mesure(){ taille(); trace(); tl?.place(); suivi(); }
+const suivi=()=>{ suit(); maj(); };
+function mesure(){ taille(); trace(); suivi(); }
 let att=false; addEventListener('scroll',()=>{ if(!att){ att=true; requestAnimationFrame(()=>{ att=false; suivi(); }); } },{passive:true});
 new ResizeObserver(mesure).observe(document.body); addEventListener('resize',mesure);
 /* arrivée depuis l'accueil : on va directement au projet cliqué */
-const aller=()=>{ const c=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(c&&c.matches('.projet')) scrollTo({top:but(c),behavior:'instant'}); };
+const aller=()=>{ const c=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(c&&c.matches('.projet')) scrollTo({top:c.getBoundingClientRect().top+scrollY+innerHeight*.12,behavior:'instant'}); };
 mesure(); aller(); document.fonts?.ready.then(()=>{ mesure(); if(performance.now()-t0<1500) aller(); }); addEventListener('hashchange',aller);
 if(cv||lettres.length)(function boucle(t){ animNom(t); dessine(t); requestAnimationFrame(boucle); })(performance.now());
 }
