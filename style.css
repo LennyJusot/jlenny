@@ -13,9 +13,9 @@
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
-/* curseur : carré rouge avec un L blanc */
+/* curseur : rond rouge */
 @media (hover:hover) and (pointer:fine){
-  *{cursor:url(images/curseur.png) 8 8,auto!important;cursor:image-set(url(images/curseur.png) 1x,url(images/curseur-2x.png) 2x) 8 8,auto!important}
+  *{cursor:url(images/curseur.png) 7 7,auto!important;cursor:image-set(url(images/curseur.png) 1x,url(images/curseur-2x.png) 2x) 7 7,auto!important}
 }
 body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 var(--texte);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,figure,dl,dd{margin:0;padding:0}ul{list-style:none}
@@ -114,8 +114,8 @@ img,video{display:block;max-width:100%}
 }
 
 /* ---------- page 3D ---------- */
-.art{position:relative;padding:110px var(--marge) 40px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.art .nom{font:640 min(6.6vw,15vh)/1.04 var(--titre);letter-spacing:-.015em;font-stretch:58%;transition:font-stretch .6s var(--ease),letter-spacing .6s var(--ease);display:block;white-space:nowrap}
+.art{position:relative;padding:110px var(--marge) 40px;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:center}
+.art .nom{font:640 min(6.4vw,12.4vh)/1.04 var(--titre);letter-spacing:-.015em;font-stretch:58%;transition:font-stretch .6s var(--ease),letter-spacing .6s var(--ease);display:block;white-space:nowrap}
 .art .oe{position:absolute;right:var(--marge);top:50%;width:35vw;height:78vh;transform:translateY(-47%);display:flex;justify-content:flex-end;align-items:center;pointer-events:none;clip-path:inset(50% 0 50% 100%);transition:clip-path .7s var(--ease)}
 .art .oe>*{max-height:100%;max-width:100%;width:auto;height:auto}
 .art li.on .oe{clip-path:inset(0);pointer-events:auto}
@@ -128,17 +128,13 @@ img,video{display:block;max-width:100%}
   .art .nom,.art li.on .nom{font-size:10.5vw;font-stretch:78%;margin-top:14px}
 }
 
-/* ---------- page motion ---------- */
+/* ---------- vidéos plein écran (3D et motion) ---------- */
 .reel{background:#000;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:92px 0 28px}
 .reel .barre{display:flex;align-items:center;gap:4px 34px;flex-wrap:wrap;padding:0 var(--marge)}
-.reel h1{font:600 17px/1.2 var(--texte);margin-right:auto}
+.reel h1,.reel h2{font:600 17px/1.2 var(--texte);margin-right:auto}
 .reel video{width:100%;max-height:calc(100vh - 190px)}
-.motion .haut{color:#fff}
-.anim{padding:24vh var(--marge) 24vh;display:flex;flex-direction:column;align-items:flex-end}
-.anim figure{width:62vw}.anim video{width:100%;height:auto}
-.anim h2{margin-top:22px;font:620 clamp(38px,6vw,104px)/.95 var(--titre);letter-spacing:-.045em}
-.anim p{margin-top:10px}
-@media(max-width:760px){.anim{padding-block:18vh}.anim figure{width:100%}}
+.motion{background:#000;color:#fff}.motion .reel h1{font:620 clamp(30px,3.4vw,58px)/1 var(--titre);letter-spacing:-.04em}
+.trois .reel{padding-top:40px}
 
 /* ---------- pages about et email ---------- */
 .page{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:clip}
@@ -161,6 +157,6 @@ dialog[open]{display:flex;flex-direction:column;animation:ouvre .6s var(--ease)}
 dialog .t,dialog .i{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--marge)}
 dialog h2{font:640 clamp(34px,4.4vw,76px)/.95 var(--titre);letter-spacing:-.045em}
 dialog .v{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 var(--marge)}
-dialog .v img{max-height:100%;width:auto;height:auto}
+dialog .v>*{max-height:100%;width:auto;height:auto}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}

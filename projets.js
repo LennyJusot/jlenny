@@ -17,4 +17,5 @@ const ART = [
   { titre:"Ville", info:"Environnement, tilt-shift. Blender.", image:["ville.jpg",1080,1920], alt:"Rue de ville miniature en plongée, avec flou de profondeur" },
   { titre:"Dice", info:"Matières translucides. Blender.", image:["dice-scene.jpg",1600,900], alt:"Dés translucides dans des faisceaux de lumière" },
   { titre:"Forme abstraite", info:"Modélisation, verre. Blender.", image:["aurum.jpg",808,632], alt:"Rubans dorés entrelacés sur fond noir" },
+  { titre:"Skate", info:"Animation. Blender.", image:["skate-poster.jpg",1280,718], video:"skate.mp4", alt:"Animation 3D d’un skateur sur une rampe" },
 ];

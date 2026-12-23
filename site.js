@@ -4,12 +4,13 @@ const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const souris = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const img = ([s,w,h],alt,cls='')=>`<img class="${cls}" src="images/${s}" width="${w}" height="${h}" alt="${alt}">`;
+const media = p=>p.video?`<video src="images/${p.video}" poster="images/${p.image[0]}" width="${p.image[1]}" height="${p.image[2]}" muted loop playsinline preload="metadata" aria-label="${p.alt}"></video>`:img(p.image,p.alt);
 let mx=-1, my=-1, maj=()=>{}; const t0 = performance.now();
 
 /* ---------- contenus, à partir de projets.js ---------- */
 if($('#liste-films')) $('#liste-films').innerHTML = FILMS.map((f,i)=>`<article class="film f${i%4+1} ${i%2?'d':''}" id="${f.id}"><a href="film.html#${f.id}" data-explore><span class="k ancre"></span><span class="cadre">${img(f.images[0],'Image du film '+f.titre)}</span><span class="nom">${f.titre}</span><span class="quoi">${f.role}</span><span class="tag">explore more</span></a></article>`).join('');
 if($('#projets')) $('#projets').innerHTML = FILMS.map(f=>`<section class="projet" id="${f.id}"><h2>${f.titre}</h2><div class="une"><a class="lire" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener" data-yt="${f.youtube}" data-titre="${f.titre}">${img(f.images[0],'Image du film '+f.titre)}<span>Lire le film</span></a><div>${f.info.map(t=>`<p>${t}</p>`).join('')}<p><a class="lien" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener">Voir sur YouTube</a></p></div></div><div class="vues">${f.images.slice(1).map((im,i)=>img(im,`${f.titre}, image ${i+2}`,im[2]>im[1]?'haute':'')).join('')}</div></section>`).join('');
-if($('#liste-art')) $('#liste-art').innerHTML = ART.map((p,i)=>`<li class="${i?'':'on'}"><button type="button" data-art="${i}" data-explore><span class="nom">${p.titre}</span><span class="oe">${img(p.image,p.alt)}</span><span class="tag">explore more</span></button></li>`).join('');
+if($('#liste-art')) $('#liste-art').innerHTML = ART.map((p,i)=>`<li class="${i?'':'on'}"><button type="button" data-art="${i}" data-explore><span class="nom">${p.titre}</span><span class="oe">${media(p)}</span><span class="tag">explore more</span></button></li>`).join('');
 
 /* ---------- encadré « explore more » qui suit la souris ---------- */
 if(souris){
@@ -34,11 +35,12 @@ lis.forEach(li=>['pointerenter','focusin'].forEach(t=>li.querySelector('.nom').p
 const fen=$('#fen');
 if(fen){
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-art]'); if(!b) return; const p=ART[b.dataset.art];
-    fen.querySelector('h2').textContent=p.titre; fen.querySelector('.i').textContent=p.info; fen.querySelector('.v').innerHTML=img(p.image,p.alt); fen.showModal(); });
+    fen.querySelector('h2').textContent=p.titre; fen.querySelector('.i').textContent=p.info; fen.querySelector('.v').innerHTML=media(p); fen.showModal(); fen.querySelector('video')?.play().catch(()=>{}); });
+  fen.addEventListener('close',()=>fen.querySelector('.v').innerHTML='');
   fen.addEventListener('click',e=>{ if(e.target.closest('button')||e.target.matches('.v')) fen.close(); });
 }
 
-/* ---------- page motion ---------- */
+/* ---------- vidéos : lecture quand elles sont à l'écran, bouton son ---------- */
 $$('video').forEach(v=>{ if(calme){ v.controls=true; return; } new IntersectionObserver(e=>{ e[0].isIntersecting?v.play().catch(()=>{}):v.pause(); },{threshold:.2}).observe(v); });
 const son=$('#son'), vid=$('#video');
 if(son) son.onclick=()=>{ vid.muted=!vid.muted; vid.play().catch(()=>{}); son.textContent=vid.muted?'Activer le son':'Couper le son'; son.setAttribute('aria-pressed',!vid.muted); };
