@@ -45,8 +45,15 @@ $$('video').forEach(v=>{ if(calme){ v.controls=true; return; } new IntersectionO
 const son=$('#son'), vid=$('#video');
 if(son) son.onclick=()=>{ vid.muted=!vid.muted; vid.play().catch(()=>{}); son.textContent=vid.muted?'Activer le son':'Couper le son'; son.setAttribute('aria-pressed',!vid.muted); };
 
-/* ---------- page about : sur téléphone, la photo devient nette quand elle est au milieu de l'écran ---------- */
-if(!souris){ const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('net',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'}); $$('.flou').forEach(f=>o.observe(f)); }
+/* ---------- page about : la photo touchée passe devant et devient nette ---------- */
+const flous=$$('.flou'); let pile=3;
+const devant=f=>{ if(+f.style.zIndex!==pile||pile===3) f.style.zIndex=++pile; };
+flous.forEach(f=>['pointerenter','focusin'].forEach(t=>f.addEventListener(t,()=>devant(f))));
+if(!souris&&flous.length){ /* téléphone : celle qui est au milieu de l'écran, ou celle qu'on touche */
+  const net=f=>flous.forEach(x=>{ const o=x===f; if(o&&!x.classList.contains('net')) devant(x); x.classList.toggle('net',o); });
+  const milieu=()=>{ const m=innerHeight*.5; let b=null,d=1e9; flous.forEach(f=>{ const r=f.getBoundingClientRect(), e=Math.abs(r.top+r.height/2-m); if(e<d&&r.top<m&&r.bottom>m){ d=e; b=f; } }); net(b); };
+  addEventListener('scroll',milieu,{passive:true}); milieu(); flous.forEach(f=>f.addEventListener('click',()=>net(f)));
+}
 
 /* ---------- page email ---------- */
 if($('#copier')) $('#copier').onclick=async e=>{ try{ await navigator.clipboard.writeText('jusotlenny@gmail.com'); e.target.textContent='Adresse copiée'; }catch{ e.target.textContent='Copie impossible'; } };
