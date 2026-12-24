@@ -138,9 +138,20 @@ img,video{display:block;max-width:100%}
 
 /* ---------- pages about et email ---------- */
 .page{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:clip}
-.about .texte{position:relative;padding:25vh var(--marge) 0}
 .about h1{font:620 clamp(38px,5.2vw,100px)/.97 var(--titre);letter-spacing:-.045em;font-stretch:88%;max-width:10.6em}
-.about dl{position:relative;margin-top:auto;padding:14vh var(--marge) 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.about section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:26vh var(--marge) 0;align-items:end}
+.about section:first-child{min-height:100vh;min-height:100svh;padding-top:110px;align-items:center}
+.about .gauche{grid-column:1/8}.about .droite{grid-column:9/13}
+.about .large{grid-column:1/8}.about .suite-l{grid-column:8/13;padding-left:2.5vw}
+.about .haute{grid-column:9/13}.about .suite-r{grid-column:1/7}
+.about section p{font-size:clamp(18px,1.6vw,25px);line-height:1.4;max-width:25em}
+.about section p+p{margin-top:1em}
+.about section .fort{font:620 clamp(27px,2.9vw,50px)/1.06 var(--titre);letter-spacing:-.035em;font-stretch:88%;max-width:15em}
+/* photos floues, nettes au survol */
+.flou{overflow:hidden;background:var(--encre)}
+.flou img{width:100%;height:auto;filter:blur(26px);transform:scale(1.14);transition:filter .9s var(--ease),transform .9s var(--ease)}
+.flou:hover img,.flou:focus-visible img,.flou.net img{filter:blur(0);transform:none}
+.about dl{padding:26vh var(--marge) 90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .about dt{font-weight:600;margin-bottom:8px}
 .email .texte{position:relative;margin:auto 0;padding:120px var(--marge) 60px}
 .email h1{font:600 clamp(18px,1.7vw,26px)/1.3 var(--texte);max-width:20em}
@@ -148,7 +159,10 @@ img,video{display:block;max-width:100%}
 .email .adr:hover{font-stretch:98%}
 .email .suite{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;font-size:18px}
 
-@media(max-width:760px){.about .texte{padding-top:50vh}.about dl{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:9vh}.email .texte{padding-top:47vh}.email .suite p{width:100%}}
+@media(max-width:760px){.about section{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding-top:15vh}.about section:first-child{min-height:0;padding-top:130px}
+  .about .flou{width:82vw}.about .droite,.about .haute{align-self:flex-end}.about .droite{width:66vw}.about .haute{order:-1}.about .suite-l{padding-left:0}
+  .flou img{filter:blur(16px)}
+  .about dl{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:15vh}.email .texte{padding-top:47vh}.email .suite p{width:100%}}
 
 /* ---------- image en grand (page 3D) ---------- */
 dialog{border:0;margin:0;padding:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--fond);color:var(--encre)}

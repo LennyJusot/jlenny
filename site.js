@@ -45,6 +45,9 @@ $$('video').forEach(v=>{ if(calme){ v.controls=true; return; } new IntersectionO
 const son=$('#son'), vid=$('#video');
 if(son) son.onclick=()=>{ vid.muted=!vid.muted; vid.play().catch(()=>{}); son.textContent=vid.muted?'Activer le son':'Couper le son'; son.setAttribute('aria-pressed',!vid.muted); };
 
+/* ---------- page about : sur téléphone, la photo devient nette quand elle est au milieu de l'écran ---------- */
+if(!souris){ const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('net',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'}); $$('.flou').forEach(f=>o.observe(f)); }
+
 /* ---------- page email ---------- */
 if($('#copier')) $('#copier').onclick=async e=>{ try{ await navigator.clipboard.writeText('jusotlenny@gmail.com'); e.target.textContent='Adresse copiée'; }catch{ e.target.textContent='Copie impossible'; } };
 
@@ -77,7 +80,7 @@ function dessine(t){
   const entree=calme?1:clamp((t-t0)/1500,0,1), p=cv.closest('.accueil')?clamp(scrollY/H,0,1):0, at=cv.dataset.dessin==='@';
   const ecl=(1-entree)**3+p*p*1.6, k=N>1?clamp(Math.round(im0),0,N-1):0, s=at?`${mx},${my},${scrollY}`:'', e2=k+'|'+ecl.toFixed(3)+s;
   if(e2===etat) return; etat=e2;
-  const petit=W<=760, vh=Math.min(H,innerHeight), h=petit?Math.min(vh*(cv.closest('.accueil')?.47:.38),W*1.05):vh*.82, pas=h/R*(petit||!cv.closest('.about')?1:.74), x0=W-C*pas-W*.045, y0=petit?100:vh*.085;
+  const petit=W<=760, vh=Math.min(H,innerHeight), h=petit?Math.min(vh*(cv.closest('.accueil')?.47:.38),W*1.05):vh*.82, pas=h/R, x0=W-C*pas-W*.045, y0=petit?100:vh*.085;
   cx.clearRect(0,0,W,H); cx.fillStyle='#131017'; cx.beginPath();
   const cy=my+scrollY;
   for(let i=0,o=k*C*R;i<C*R;i++){ const v=pts[o+i]; if(v<26) continue;
