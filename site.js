@@ -31,7 +31,19 @@ document.addEventListener('click',e=>{
 
 /* ---------- page 3D ---------- */
 const lis=$$('#liste-art li');
-lis.forEach(li=>['pointerenter','focusin'].forEach(t=>li.querySelector('.nom').parentNode.addEventListener(t,()=>lis.forEach(l=>l.classList.toggle('on',l===li)))));
+const montre=k=>lis.forEach((l,i)=>l.classList.toggle('on',i===k));
+let sx=-1, sy=-1, etape=0;
+lis.forEach((li,i)=>{ const b=li.querySelector('button');
+  b.addEventListener('pointermove',e=>{ if(e.clientX===sx&&e.clientY===sy) return; sx=e.clientX; sy=e.clientY; montre(i); }); /* seulement si la souris bouge vraiment */
+  b.addEventListener('focusin',()=>{ if(b.matches(':focus-visible')) montre(i); }); });
+/* le défilement passe d'une image à l'autre, dans les deux sens, puis libère la page */
+const piste=$('.piste'); piste?.style.setProperty('--n',lis.length);
+function defile3d(){
+  if(!piste) return; const large=innerWidth>760, y=-piste.getBoundingClientRect().top;
+  $('.haut').style.transform=large?`translateY(${Math.min(0,piste.offsetHeight-innerHeight-y)}px)`:'';
+  if(!large) return; const k=clamp(Math.floor(y/(innerHeight*.42)+.02),0,lis.length-1);
+  if(k!==etape){ etape=k; montre(k); }
+}
 const fen=$('#fen');
 if(fen){
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-art]'); if(!b) return; const p=ART[b.dataset.art];
@@ -114,7 +126,7 @@ function suit(){
 }
 
 /* ---------- boucle ---------- */
-const suivi=()=>{ suit(); maj(); };
+const suivi=()=>{ suit(); defile3d(); maj(); };
 function mesure(){ taille(); trace(); suivi(); }
 let att=false; addEventListener('scroll',()=>{ if(!att){ att=true; requestAnimationFrame(()=>{ att=false; suivi(); }); } },{passive:true});
 new ResizeObserver(mesure).observe(document.body); addEventListener('resize',mesure);

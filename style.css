@@ -135,12 +135,19 @@ img,video{display:block;max-width:100%}
   .art .nom,.art li.on .nom{font-size:10.5vw;font-stretch:78%;margin-top:14px}
 }
 
+/* la page reste fixe pendant que le défilement passe d'une image à l'autre (--n = nombre d'images) */
+@media(min-width:761px){
+  .piste{height:calc(100vh + (var(--n,5) - 1)*42vh + 24vh)}
+  .piste .art{position:sticky;top:0;height:100vh;min-height:0}
+  .trois .haut{position:fixed}
+}
+
 /* ---------- vidéos plein écran (3D et motion) ---------- */
 .reel{background:#000;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:92px 0 28px}
 .reel .barre{display:flex;align-items:center;gap:4px 34px;flex-wrap:wrap;padding:0 var(--marge)}
 .reel h1,.reel h2{font:600 17px/1.2 var(--texte);margin-right:auto}
 .reel video{width:100%;max-height:calc(100vh - 190px)}
-.motion{background:#000;color:#fff}.motion .reel h1{font:620 clamp(30px,3.4vw,58px)/1 var(--titre);letter-spacing:-.04em}
+.motion{background:#000;color:#fff}.motion .reel h1,.motion .reel h2{font:620 clamp(30px,3.4vw,58px)/1 var(--titre);letter-spacing:-.04em}
 .trois .reel{padding-top:40px}
 
 /* ---------- pages about et email ---------- */
